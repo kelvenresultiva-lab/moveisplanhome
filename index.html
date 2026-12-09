@@ -68,7 +68,7 @@
     <p class="gal-olho">Projetos realizados</p>
     <h2 class="gal-tit">Ambientes que já saíram<br>do papel</h2>
     <div class="gal-filtros" role="tablist" aria-label="Filtrar projetos">
-      <button type="button" class="ativo" data-f="todos">Todos</button><button type="button" data-f="cozinhas">Cozinhas</button><button type="button" data-f="quartos">Quartos</button><button type="button" data-f="salas">Salas</button><button type="button" data-f="banheiros">Banheiros</button>
+      <button type="button" class="ativo" data-f="cozinhas">Cozinhas</button><button type="button" data-f="quartos">Quartos</button><button type="button" data-f="salas">Salas</button><button type="button" data-f="banheiros">Banheiros</button>
     </div>
     <div class="gal-grade">
       <button type="button" class="gal-item" data-c="cozinhas"><img src="img/ph-cozinha-verde.webp" alt="Cozinha planejada verde e madeira" loading="lazy"></button>
@@ -205,7 +205,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.
 document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
 
 // Galeria de projetos: filtros, carregar mais e foto ampliada
-(()=>{const g=document.querySelector('.galeria');if(!g)return;const itens=[...g.querySelectorAll('.gal-item')],mais=g.querySelector('.gal-mais'),zoom=g.querySelector('.gal-zoom');let filtro='todos',limite=8;
+(()=>{const g=document.querySelector('.galeria');if(!g)return;const itens=[...g.querySelectorAll('.gal-item')],mais=g.querySelector('.gal-mais'),zoom=g.querySelector('.gal-zoom');let filtro=g.querySelector('.gal-filtros .ativo').dataset.f,limite=8;
 const mostrar=()=>{const vis=itens.filter(i=>filtro==='todos'||i.dataset.c===filtro);itens.forEach(i=>i.hidden=true);vis.slice(0,limite).forEach(i=>i.hidden=false);mais.hidden=vis.length<=limite};
 g.querySelectorAll('.gal-filtros button').forEach(b=>b.addEventListener('click',()=>{g.querySelector('.gal-filtros .ativo').classList.remove('ativo');b.classList.add('ativo');filtro=b.dataset.f;limite=8;mostrar()}));
 mais.addEventListener('click',()=>{limite+=8;mostrar()});
