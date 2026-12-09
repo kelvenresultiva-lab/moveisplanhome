@@ -22,6 +22,10 @@
       <a href="#projetos">Projetos</a>
       <a href="#diferenciais">Diferenciais</a>
       <a href="#faq">FAQ</a>
+      <div class="menu-extra">
+        <a class="menu-cta" href="https://wa.me/5531988912632?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+        <p>(31) 98891-2632 · Seg. a sex., 8h às 17h<br>Contagem/MG · <a href="https://www.instagram.com/oficial_planhome/" target="_blank" rel="noopener">@oficial_planhome</a></p>
+      </div>
     </nav>
     <a class="btn" href="https://wa.me/5531988912632?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">Entrar em contato com a empresa</a>
     <button class="burger" type="button" aria-label="Abrir menu" aria-controls="menu"><span></span><span></span><span></span></button>
@@ -200,10 +204,12 @@
 const topo=document.querySelector(".topo");const ajusta=()=>topo.classList.toggle("rolou",scrollY>40);addEventListener("scroll",ajusta,{passive:true});ajusta();
 // Menu do celular
 const b=document.querySelector('.burger'),m=document.getElementById('menu');
-b.addEventListener('click',()=>m.classList.toggle('aberto'));
-m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>m.classList.remove('aberto')));
+const menuAbre=v=>{m.classList.toggle('aberto',v);document.body.classList.toggle('menu-aberto',v);b.setAttribute('aria-expanded',v);b.setAttribute('aria-label',v?'Fechar menu':'Abrir menu')};
+b.addEventListener('click',()=>menuAbre(!m.classList.contains('aberto')));
+m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menuAbre(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menuAbre(false)});
 // Link ativo no menu conforme a rolagem
-const links=[...m.querySelectorAll('a')];
+const links=[...m.querySelectorAll(':scope > a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('ativo',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
 
