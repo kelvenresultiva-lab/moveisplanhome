@@ -339,3 +339,12 @@ p{font-size:15px;line-height:1.55}
 @keyframes faixa-rola{to{transform:translateX(-50%)}}
 @media (max-width:560px){.faixa span{padding:13px 0}.faixa-trilho{animation-duration:28s}}
 @media (prefers-reduced-motion:reduce){.faixa-trilho{animation:none}}
+/* Por que escolher: centralizado */
+.dif{text-align:center}
+.dif-cab{grid-template-columns:1fr;justify-items:center;gap:16px}
+.dif-cab::before{display:none}
+.dif-cab p{margin:0 auto;max-width:560px}
+.card-dif{display:flex;flex-direction:column;align-items:center;text-align:center}
+.dif .btn{margin-left:auto;margin-right:auto}
+.dif .wrap{display:flex;flex-direction:column;align-items:center}
+.dif .grade-dif{width:100%}
