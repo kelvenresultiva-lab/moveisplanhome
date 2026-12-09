@@ -360,3 +360,25 @@ p{font-size:15px;line-height:1.55}
   .hero2-txt{padding:0 0 60px}
 }
 @media (max-width:700px){.hero2 h1 br{display:none}}
+/* ===== Hero: textos refinados e responsivos ===== */
+.hero2-txt{padding-top:clamp(110px,14vh,150px);padding-bottom:clamp(60px,10vh,110px)}
+.hero2-local{font-size:clamp(11px,.9vw,13px);font-weight:600;letter-spacing:.18em;gap:10px;margin-bottom:clamp(14px,2vh,22px);color:rgba(255,255,255,.9)}
+.hero2-local svg{width:16px;height:16px;fill:var(--laranja)}
+.hero2-local::after{content:"";width:42px;height:2px;background:var(--laranja);margin-left:4px}
+.hero2 h1{font-size:clamp(34px,4.4vw,64px);line-height:1.04;letter-spacing:-.02em;font-weight:600;max-width:13ch;text-wrap:balance;margin-bottom:clamp(16px,2.4vh,26px);text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero2 h1 br{display:none}
+.hero2-sub{font-size:clamp(15px,1.1vw,17px);line-height:1.65;max-width:44ch;color:rgba(255,255,255,.82);margin-bottom:clamp(26px,4vh,38px);text-wrap:pretty}
+.hero2-btn{padding:16px 28px;font-size:13px;letter-spacing:.08em;gap:12px;background:var(--laranja);border-color:var(--laranja)}
+.hero2-btn:hover{background:#fff;border-color:#fff;color:var(--tinta)}
+@media (max-width:700px){
+  .hero2-txt{padding-bottom:48px}
+  .hero2 h1{font-size:clamp(30px,8.6vw,38px);max-width:none;line-height:1.06}
+  .hero2-sub{font-size:15px;max-width:none}
+  .hero2-btn{width:100%;justify-content:center}
+  .hero2-local{letter-spacing:.12em}
+}
+.hero2 h1{font-size:clamp(34px,4vw,58px);max-width:16ch}
+.hero2-sub{max-width:40ch}
+.hero2 h1 .dest-h{color:var(--laranja)}
+@media (min-width:701px) and (max-width:1100px){.hero2 h1{font-size:clamp(34px,4.6vw,46px)}.hero2::after{background:linear-gradient(90deg,rgba(0,0,0,.75) 0%,rgba(0,0,0,.45) 50%,transparent 80%)}}
+@media (max-width:700px){.hero2 h1{font-size:clamp(30px,8.6vw,38px);max-width:none}}
