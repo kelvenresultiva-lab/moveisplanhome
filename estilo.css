@@ -445,3 +445,11 @@ p{font-size:15px;line-height:1.55}
   linear-gradient(90deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.78) 45%,rgba(0,0,0,.38) 80%,rgba(0,0,0,.2) 100%),
   linear-gradient(180deg,rgba(0,0,0,.65) 0%,transparent 25%,transparent 65%,rgba(0,0,0,.75) 100%)}}
 @media (max-width:700px){.hero2::after{background:linear-gradient(180deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,.25) 18%,rgba(0,0,0,.3) 30%,rgba(0,0,0,.82) 52%,rgba(0,0,0,.97) 100%)}}
+/* Menu do celular: links menores */
+@media (max-width:900px){
+  .menu,.menu.aberto{justify-content:flex-start;padding-top:96px}
+  .menu > a{font-size:19px;padding:12px 0;gap:12px}
+  .menu > a::before{font-size:11px;min-width:20px}
+  .menu-cta{padding:13px;font-size:13px}
+  .menu-extra p{font-size:12px}
+}
