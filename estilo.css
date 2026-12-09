@@ -328,3 +328,14 @@ p{font-size:15px;line-height:1.55}
 .rodape li a{flex:0 1 auto}
 .rodape li:has(a[href*="maps"]){display:block;text-align:center}
 .rodape li:has(a[href*="maps"]) svg{display:inline-block;vertical-align:-3px;margin-right:6px}
+
+/* ===== Faixa abaixo da hero ===== */
+.faixa{background:var(--laranja);color:#fff;overflow:hidden;position:relative;z-index:3;border-top:4px solid #141414;border-bottom:4px solid #141414}
+.faixa-trilho{display:flex;width:max-content;animation:faixa-rola 38s linear infinite}
+.faixa:hover .faixa-trilho{animation-play-state:paused}
+.faixa-grupo{display:flex;align-items:center;flex-shrink:0}
+.faixa span{font-size:clamp(14px,1.5vw,19px);font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:18px 0;white-space:nowrap}
+.faixa i{font-style:normal;color:#141414;font-size:16px;margin:0 clamp(18px,2.5vw,34px)}
+@keyframes faixa-rola{to{transform:translateX(-50%)}}
+@media (max-width:560px){.faixa span{padding:13px 0}.faixa-trilho{animation-duration:28s}}
+@media (prefers-reduced-motion:reduce){.faixa-trilho{animation:none}}
