@@ -309,3 +309,6 @@ p{font-size:15px;line-height:1.55}
   .hero2::after{background:linear-gradient(180deg,rgba(8,6,6,.55),rgba(8,6,6,.85))}
   .hero2-txt{padding:110px 0 70px}
 }
+/* Ambientes: fotos dos cards mais altas */
+.card-maq img{height:360px}
+@media (max-width:900px){.card-maq img{height:320px}}
