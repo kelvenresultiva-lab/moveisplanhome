@@ -474,3 +474,12 @@ main .btn::before{width:30px;height:30px;flex-basis:30px;font-size:14px}
 .card-dif p{font-size:14.5px}
 @media (max-width:1200px){.grade-dif{grid-template-columns:repeat(2,268px)}}
 @media (max-width:600px){.grade-dif{grid-template-columns:minmax(0,320px)}}
+/* Por que escolher: maiores no desktop */
+@media (min-width:1201px){
+  .dif .wrap{width:min(1280px,100% - 40px)}
+  .grade-dif{grid-template-columns:repeat(4,1fr);max-width:1240px;gap:22px}
+  .card-dif{padding:46px 28px 40px;min-height:270px}
+  .card-dif svg{width:32px;height:32px;margin-bottom:20px}
+  .card-dif h3{font-size:20px;margin-bottom:12px}
+  .card-dif p{font-size:15.5px;line-height:1.6}
+}
