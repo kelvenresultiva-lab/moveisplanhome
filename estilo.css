@@ -396,3 +396,7 @@ p{font-size:15px;line-height:1.55}
 .faixa span:nth-of-type(even){background:#141414;color:#fff;padding:8px 18px;border-radius:4px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .faixa i{width:28px;height:28px;border-radius:50%;background:#141414;color:var(--laranja);display:grid;place-items:center;font-size:13px}
 @media (max-width:560px){.faixa-grupo{padding:8px 0}.faixa span:nth-of-type(even){padding:6px 14px}.faixa i{width:24px;height:24px;font-size:11px}}
+/* Hero: botão menor */
+.hero2-btn{padding:12px 22px;font-size:12px;gap:9px}
+.hero2-btn svg{width:16px;height:16px}
+@media (max-width:700px){.hero2-btn{width:auto;padding:12px 22px}}
