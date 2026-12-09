@@ -466,3 +466,11 @@ main .btn::before{width:30px;height:30px;flex-basis:30px;font-size:14px}
 .card-dif p{font-size:13.5px;line-height:1.55}
 @media (max-width:1100px){.grade-dif{grid-template-columns:repeat(2,240px)}}
 @media (max-width:560px){.grade-dif{grid-template-columns:minmax(0,300px)}}
+/* Por que escolher: cards um pouco maiores */
+.grade-dif{grid-template-columns:repeat(4,268px);gap:18px}
+.card-dif{padding:40px 24px 34px}
+.card-dif svg{width:28px;height:28px;margin-bottom:18px}
+.card-dif h3{font-size:18px}
+.card-dif p{font-size:14.5px}
+@media (max-width:1200px){.grade-dif{grid-template-columns:repeat(2,268px)}}
+@media (max-width:600px){.grade-dif{grid-template-columns:minmax(0,320px)}}
