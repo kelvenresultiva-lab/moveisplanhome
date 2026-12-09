@@ -453,3 +453,4 @@ p{font-size:15px;line-height:1.55}
   .menu-cta{padding:13px;font-size:13px}
   .menu-extra p{font-size:12px}
 }
+@media (max-width:900px){.menu-cta{display:none!important}}
