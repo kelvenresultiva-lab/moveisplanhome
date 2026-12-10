@@ -519,7 +519,11 @@ main .btn::before{width:30px;height:30px;flex-basis:30px;font-size:14px}
 .cta{padding-bottom:50px}
 .rod-in{padding-top:80px}
 
-/* ===== Galeria no formato portfólio ===== */
+/* ===== Galeria no formato portfólio (somente celular) ===== */
+.gal-sub,.gal-leg{display:none}
+.galeria{text-align:center}
+.gal-tit strong{font-weight:inherit;color:inherit}
+@media (max-width:900px){
 .galeria{text-align:left}
 .galeria .wrap{width:min(1160px,100% - 40px);max-width:none;padding:0}
 .gal-olho{display:flex;align-items:center;gap:18px;border:0;padding:0;margin-bottom:22px;color:var(--laranja);font-size:13px;font-weight:700;letter-spacing:.2em}
@@ -546,7 +550,7 @@ main .btn::before{width:30px;height:30px;flex-basis:30px;font-size:14px}
 .gal-leg i{flex:0 0 52px;width:52px;height:52px;border:1.5px solid #fff;border-radius:50%;display:grid;place-items:center}
 .gal-leg svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .gal-mais{display:none!important}
-@media (max-width:900px){
+
   .gal-grade{grid-template-columns:1fr 1fr;grid-auto-rows:170px;gap:12px}
   .gal-item.destaque{grid-column:1/-1;grid-row:span 2}
   .gal-grade[data-n="2"] .gal-item:not(.destaque){grid-column:1/-1}
@@ -555,5 +559,7 @@ main .btn::before{width:30px;height:30px;flex-basis:30px;font-size:14px}
   .gal-filtros button::after{left:4px;right:4px}
   .gal-leg{padding:18px}
   .gal-leg i{flex-basis:42px;width:42px;height:42px}
+
 }
-@media (min-width:901px){.gal-item.largo{grid-column:span 2}}
+
+@media (max-width:900px){.gal-sub{display:block}}
