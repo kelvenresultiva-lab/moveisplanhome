@@ -70,10 +70,11 @@
 
 
 <!-- ========== 3B. PROJETOS REALIZADOS (galeria) ========== -->
-<section class="galeria centro" id="projetos">
+<section class="galeria" id="projetos">
   <div class="wrap">
-    <p class="gal-olho">Projetos realizados</p>
-    <h2 class="gal-tit">Ambientes que já saíram<br>do papel</h2>
+    <p class="gal-olho"><span>01 — Nosso portfólio</span></p>
+    <h2 class="gal-tit">Ambientes que já<br>saíram <strong>do papel.</strong></h2>
+    <p class="gal-sub">Conheça alguns dos projetos que transformamos em realidade.</p>
     <div class="gal-filtros" role="tablist" aria-label="Filtrar projetos">
       <button type="button" class="ativo" data-f="cozinhas">Cozinhas</button><button type="button" data-f="quartos">Quartos</button><button type="button" data-f="salas">Salas</button><button type="button" data-f="banheiros">Banheiros</button>
     </div>
@@ -92,6 +93,7 @@
     </div>
     <button type="button" class="gal-mais">Carregar mais</button>
   </div>
+  <div class="gal-leg" hidden><div><b></b><small></small></div><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></i></div>
   <div class="gal-zoom" hidden><button type="button" aria-label="Fechar">×</button><img alt=""></div>
 </section>
 
@@ -220,7 +222,8 @@ document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
 
 // Galeria de projetos: filtros, carregar mais e foto ampliada
 (()=>{const g=document.querySelector('.galeria');if(!g)return;const itens=[...g.querySelectorAll('.gal-item')],mais=g.querySelector('.gal-mais'),zoom=g.querySelector('.gal-zoom');let filtro=g.querySelector('.gal-filtros .ativo').dataset.f,limite=8;
-const mostrar=()=>{const vis=itens.filter(i=>filtro==='todos'||i.dataset.c===filtro);itens.forEach(i=>i.hidden=true);vis.slice(0,limite).forEach(i=>i.hidden=false);mais.hidden=vis.length<=limite};
+const leg=g.querySelector('.gal-leg'),txt={cozinhas:['Cozinhas planejadas','Funcionalidade, organização e design sob medida.'],quartos:['Quartos planejados','Conforto, armazenamento e um ambiente do seu jeito.'],salas:['Salas e painéis de TV','Painéis, racks e móveis que valorizam a sua sala.'],banheiros:['Banheiros planejados','Gabinetes sob medida, práticos e elegantes.']};
+const mostrar=()=>{const vis=itens.filter(i=>filtro==='todos'||i.dataset.c===filtro);itens.forEach(i=>{i.hidden=true;i.classList.remove('destaque','largo')});vis.slice(0,limite).forEach(i=>i.hidden=false);mais.hidden=vis.length<=limite;const p=vis[0];if(p){p.classList.add('destaque');const t=txt[filtro]||['',''];leg.querySelector('b').textContent=t[0];leg.querySelector('small').textContent=t[1];leg.hidden=false;p.appendChild(leg)}const n=Math.min(vis.length,limite);if(n===4)vis[3].classList.add('largo');g.querySelector('.gal-grade').dataset.n=n};
 g.querySelectorAll('.gal-filtros button').forEach(b=>b.addEventListener('click',()=>{g.querySelector('.gal-filtros .ativo').classList.remove('ativo');b.classList.add('ativo');filtro=b.dataset.f;limite=8;mostrar()}));
 mais.addEventListener('click',()=>{limite+=8;mostrar()});
 itens.forEach(i=>i.addEventListener('click',()=>{const im=i.querySelector('img');zoom.querySelector('img').src=im.src;zoom.querySelector('img').alt=im.alt;zoom.hidden=false}));
